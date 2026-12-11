@@ -55,7 +55,7 @@ A download-source extension can also download YTM tracks, albums and playlists. 
 
 For this fork, download updates from [our releases](https://revera.caruno.wtf/carunodev/Revera/releases/latest) or check for updates directly inside Settings.
 
-This fork publishes **ARM64 (`ARMv8`)**, **32-bit (`ARMv7`)**, **universal**, and **Android TV (`TV`)** APKs.
+This fork publishes **ARM64 (`ARMv8`)**, **32-bit (`ARMv7`)**, **universal**, and **Android TV (`TV`)** APKs. The `TV` APK is the same binary as `universal` (both ABIs), only renamed so TV users find it.
 
 For Obtainium, open **Add app** and enter `https://revera.caruno.wtf/carunodev/Revera`. Under **Override source**, select **Forgejo (Codeberg)**, then pick `ARMv8` (64-bit) or `ARMv7` (32-bit). If you previously added Revera from GitHub, replace that source in Obtainium; you do not need to uninstall Revera.
 

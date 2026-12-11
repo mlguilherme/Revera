@@ -29,15 +29,39 @@ jobs:
 
       - uses: android-actions/setup-android@v4
         with:
-          packages: "platforms;android-37.0 build-tools;36.0.0"
+          packages: "platforms;android-37.0 build-tools;37.0.0"
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # Unit tests of every module that has them: the Android modules (app, host-android) run
-      # testDebugUnitTest, the JVM modules (extensions, api-spotify, host-cdp) run test.
-      # The live tests in host-cdp skip themselves without a browser to drive.
+      # The YTM page bridge tests in :api-ytmusic run under Node.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      # Unit tests of every module that has them: the Android modules run testDebugUnitTest,
+      # the JVM modules run test. The live tests in host-cdp skip themselves without a browser to drive.
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest :host-android:testDebugUnitTest :extensions:test :api-spotify:test :host-cdp:test
+        run: >-
+          ./gradlew
+          :app:testDebugUnitTest :host-android:testDebugUnitTest
+          :engine-android:testDebugUnitTest :wear:testDebugUnitTest
+          :api:test :api-spotify:test :api-web:test :api-ytmusic:test
+          :automix:test :catalog:test :extensions:test :extensions-cli:test
+          :host-cdp:test :pass:test
+
+      # Non-blocking until the existing warnings are triaged (or a lint baseline is added).
+      - name: Android Lint
+        continue-on-error: true
+        run: ./gradlew lintDebug
+
+      - name: Lint reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-reports
+          path: base/**/build/reports/lint-results-*.html
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Test reports
         if: ${{ failure() }}
@@ -77,9 +101,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # :app:signReleaseApksWithLineage requires build-tools 37.0.0.
       - uses: android-actions/setup-android@v4
         with:
-          packages: "platforms;android-37.0 build-tools;36.0.0"
+          packages: "platforms;android-37.0 build-tools;37.0.0"
 
       - uses: gradle/actions/setup-gradle@v6
 
@@ -139,8 +164,8 @@ jobs:
       - name: Verify release APKs
         run: |
           for apk in app/build/release-apks/*.apk; do
-            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
-            "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep "package: name='app.revera.dev'"
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$apk"
+            "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$apk" | grep "package: name='app.revera.dev'"
           done
 
       # This version's section of CHANGELOG.md becomes the release description.

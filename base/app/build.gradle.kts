@@ -43,9 +43,8 @@ android {
     namespace = "app.myspoti.engine"
     compileSdk = 37
 
-    // Two channels that install side by side: betas ("2.0.0-beta.3") stay "app.orpheon.beta",
-    // signed with the first key, as "Orpheon Beta"; releases are "app.orpheon",
-    // signed with their own key, as "Orpheon". (Provisional ids: the rename from Myspoti.)
+    // Betas and releases share "app.revera.dev" (installed users update in place; see AGENTS.md);
+    // the debug build adds ".debug" so it installs beside them.
     // Local builds (no version given) are on the beta side, like the phone test builds.
     val version = rootProject.extra["reveraVersionName"] as String
     // "-beta" as in UpdateChecker.isBeta, one predicate for the app id, the label and the log stripping.
@@ -361,6 +360,7 @@ listOf("debug", "release").forEach { buildType ->
                 copy("app-$abi-$buildType.apk", "$app-$version-${abiNames.getValue(abi)}.apk")
             }
             copy("app-universal-$buildType.apk", "$app-$version-universal.apk")
+            // Same binary as universal, named for Android TV users.
             copy("app-universal-$buildType.apk", "$app-$version-TV.apk")
             dst.listFiles()?.sorted()?.forEach { println("${it.name}  ${it.length() / 1024 / 1024} MB") }
         }

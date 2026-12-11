@@ -1,6 +1,6 @@
 # Contributing to Myspoti
 
-Thanks for helping. Bug reports (with a diagnostic report from Settings), fixes and translations are all welcome.
+Thanks for helping. Bug reports (with a diagnostic report from Settings), fixes and translations are all welcome. Security issues go through a private report instead: see `SECURITY.md`.
 
 ## Build and test
 
@@ -11,6 +11,8 @@ cd base
 ./gradlew assembleDebug
 ./gradlew :app:testDebugUnitTest :api-spotify:test :api-ytmusic:test :api-web:test
 ```
+
+CI (`.github/workflows/android.yml`) runs the unit tests of every module and Android Lint (`./gradlew lintDebug`, reports uploaded as an artifact).
 
 Put your SDK path in `base/local.properties` (`sdk.dir=...`). The live API tests (`:host-cdp:test`) need a desktop Chrome signed in to the Web Player; see the README.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playback scenarios on a phone (debug build app.orpheon.beta.dev, signed in).
+"""Playback scenarios on a phone (debug build app.revera.dev.debug, signed in).
 
 usage: tools/playback_test.py [--serial S] [--only name,name] [--skip name,name] [--playlist URI]
 
@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cdp  # noqa: E402
 
 ADB = cdp.ADB
-PKG = "app.orpheon.beta.dev"
-OTHERS = ["app.orpheon.beta", "app.myspoti", "com.spotify.music"]
+PKG = "app.revera.dev.debug"
+OTHERS = ["app.revera.dev", "com.spotify.music"]
 PLAYLIST = "spotify:playlist:5G7gcsU1CbvqYJYFawDRZa"
 BAD = [
     (re.compile(r"timeout after \d+ ms"), "call timeout"),

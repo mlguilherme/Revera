@@ -7,6 +7,10 @@ build/
 *.log
 dist/
 local.properties
+# signing material (keystores, passwords, rotation lineage): never commit
+base/keystore/
+*.jks
+*.keystore
 # device captures (logs can contain session data)
 tools/captures/
 base/tools/captures/
